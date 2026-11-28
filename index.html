@@ -2921,24 +2921,25 @@
     </div>
   </section>
 
-  <!-- ══════════════════ TRUSTED BY INDUSTRY LEADERS (Client Marquee) ══════════════════ -->
-  <section id="trusted-clients" class="py-16 lg:py-24 bg-white border-t border-gray-100 overflow-hidden relative">
+  <!-- ══════════════════ OUR PARTNERS / BRAND COLLABORATIONS ══════════════════ -->
+  <section id="trusted-clients" class="py-20 lg:py-28 bg-white border-t border-slate-100 overflow-hidden relative" style="background-color: #ffffff !important;">
     <style>
       #trusted-clients {
+        background-color: #ffffff !important;
         position: relative;
-        background: #ffffff;
-        overflow: hidden;
         width: 100%;
         z-index: 10;
       }
 
-      .marquee-container {
-        mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-        -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-        width: 100%;
+      .partner-showcase-frame {
+        background: #ffffff;
+        border: 1px solid rgba(226, 232, 240, 0.85);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(20, 35, 59, 0.02);
       }
 
-      .marquee-row {
+      .partner-carousel-row {
         display: flex;
         overflow: hidden;
         width: 100%;
@@ -2946,158 +2947,361 @@
         user-select: none;
       }
 
-      .marquee-track {
+      .partner-carousel-track {
         display: flex;
-        gap: 24px;
         width: max-content;
         will-change: transform;
+        animation: partnerSlideRTL 40s linear infinite;
       }
 
-      .marquee-group {
+      .partner-carousel-group {
         display: flex;
-        gap: 24px;
         flex-shrink: 0;
         align-items: center;
-        justify-content: space-around;
-        min-width: 100%;
       }
 
-      /* Infinite Loop Keyframes (LTR and RTL) */
-      .animate-marquee-ltr {
-        animation: marquee-ltr 40s linear infinite;
+      @keyframes partnerSlideRTL {
+        0% {
+          transform: translate3d(0, 0, 0);
+        }
+        100% {
+          transform: translate3d(-50%, 0, 0);
+        }
       }
 
-      .animate-marquee-rtl {
-        animation: marquee-rtl 40s linear infinite;
-      }
-
-      @keyframes marquee-ltr {
-        0% { transform: translate3d(-50%, 0, 0); }
-        100% { transform: translate3d(0, 0, 0); }
-      }
-
-      @keyframes marquee-rtl {
-        0% { transform: translate3d(0, 0, 0); }
-        100% { transform: translate3d(-50%, 0, 0); }
-      }
-
-      /* Hover row pause behavior */
-      .marquee-row:hover .marquee-track {
+      /* Pause on hover for desktop users */
+      .partner-showcase-frame:hover .partner-carousel-track {
         animation-play-state: paused;
       }
 
-      /* Clean Logo Card Design */
-      .logo-card {
+      /* Respect reduced motion preference */
+      @media (prefers-reduced-motion: reduce) {
+        .partner-carousel-track {
+          animation: none !important;
+          overflow-x: auto;
+        }
+      }
+
+      .partner-cell {
         display: flex;
         align-items: center;
         justify-content: center;
-        background: transparent;
-        border: none;
-        padding: 0;
-        height: auto;
-        width: auto;
+        width: 160px;
+        height: 112px;
+        padding: 1.25rem 1rem;
         flex-shrink: 0;
-        transition: transform 300ms cubic-bezier(0.25, 1, 0.5, 1);
-      }
-
-      .logo-svg {
-        height: 40px; /* Base height */
-        width: auto;
-        object-fit: contain;
-        /* Removed grayscale to match the colorful reference image */
-        filter: grayscale(0%) opacity(0.9);
-        transition: filter 300ms cubic-bezier(0.25, 1, 0.5, 1),
-                    opacity 300ms cubic-bezier(0.25, 1, 0.5, 1),
-                    transform 300ms cubic-bezier(0.25, 1, 0.5, 1);
+        background: #ffffff;
+        border-right: 1px solid rgba(226, 232, 240, 0.75);
+        transition: background-color 0.25s ease;
       }
 
       @media (min-width: 640px) {
-        .logo-svg {
-          height: 48px;
-        }
-        .marquee-track, .marquee-group {
-          gap: 32px;
+        .partner-cell {
+          width: 190px;
+          height: 120px;
+          padding: 1.5rem 1.25rem;
         }
       }
 
       @media (min-width: 1024px) {
-        .logo-svg {
-          height: 56px;
-        }
-        .marquee-track, .marquee-group {
-          gap: 48px;
+        .partner-cell {
+          width: 220px;
+          height: 130px;
+          padding: 1.5rem;
         }
       }
 
-      /* Logo Hover effects */
-      .logo-card:hover .logo-svg {
-        transform: scale(1.08);
-        filter: grayscale(0%) opacity(1);
+      .partner-cell:hover {
+        background-color: #fafbfc;
+      }
+
+      /* Logo imagery styling */
+      .partner-logo-img {
+        max-height: 48px;
+        width: auto;
+        max-width: 82%;
+        object-fit: contain;
+        filter: grayscale(0%);
+        opacity: 0.92;
+        transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.25s ease;
+      }
+
+      @media (min-width: 640px) {
+        .partner-logo-img {
+          max-height: 52px;
+          max-width: 80%;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .partner-logo-img {
+          max-height: 56px;
+        }
+      }
+
+      .partner-cell:hover .partner-logo-img {
+        transform: scale(1.05);
+        opacity: 1;
+      }
+
+      /* High-contrast container for white / light-colored logos */
+      .partner-navy-container {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #14233B;
+        border: 1px solid #14233B;
+        border-radius: 12px;
+        padding: 9px 16px;
+        transition: all 0.25s ease;
+        box-shadow: 0 1px 3px rgba(20, 35, 59, 0.08);
+      }
+
+      @media (min-width: 640px) {
+        .partner-navy-container {
+          padding: 10px 18px;
+          border-radius: 14px;
+        }
+      }
+
+      .partner-cell:hover .partner-navy-container {
+        border-color: rgba(200, 155, 82, 0.45);
+        transform: scale(1.04);
+        box-shadow: 0 4px 12px rgba(20, 35, 59, 0.12);
+      }
+
+      .partner-navy-container .partner-logo-img {
+        max-height: 34px;
+        max-width: 100%;
+        opacity: 1;
+      }
+
+      @media (min-width: 640px) {
+        .partner-navy-container .partner-logo-img {
+          max-height: 38px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .partner-navy-container .partner-logo-img {
+          max-height: 42px;
+        }
+      }
+
+      .partner-cell:hover .partner-navy-container .partner-logo-img {
+        transform: none;
       }
     </style>
 
-    <div class="max-w-[1320px] mx-auto px-5 md:px-6 lg:px-8 text-center relative z-20">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-6 lg:px-8 relative z-20">
 
-      <!-- New Heading matching reference image -->
-      <div class="mb-12 lg:mb-16">
-        <h3 class="    uppercase  mb-3 ">We partner with some incredible Brands, take a look</h3>
-        <div class="w-8 h-[2px] bg-[#ef4444] mx-auto"></div>
+      <!-- Section Heading -->
+      <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-14 lg:mb-16">
+        <h2 class="text-xs sm:text-sm md:text-base font-semibold tracking-[0.2em] sm:tracking-[0.24em] text-[#14233B] uppercase">
+          WE PARTNER WITH SOME INCREDIBLE BRANDS, TAKE A LOOK
+        </h2>
+        <div class="w-10 h-[2px] bg-[#C89B52] mx-auto mt-4 rounded-full"></div>
       </div>
 
-      <!-- Logo Rows -->
-      <div class="marquee-container space-y-10 sm:space-y-12">
+      <!-- Partner Logo Showcase Grid (Two Balanced Rows with Smooth Infinite Slider) -->
+      <div class="partner-showcase-frame">
 
-        <!-- Row 1: Left -> Right -->
-        <div class="marquee-row marquee-row-container opacity-0 translate-y-6">
-          <div class="marquee-track animate-marquee-ltr">
-            <!-- Group A -->
-            <div class="marquee-group">
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/1.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/2.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/3.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/4.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/5.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/6.png" alt="Client Logo" class="logo-svg"></div>
+        <!-- Row 1: Smooth Continuous Carousel (Right -> Left) -->
+        <div class="partner-carousel-row border-b border-slate-100">
+          <div class="partner-carousel-track">
+            <!-- Group 1 -->
+            <div class="partner-carousel-group">
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/1.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/2.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <div class="partner-navy-container">
+                  <img loading="lazy" src="New%20folder%20(3)/3.png" alt="Partner Brand Logo" class="partner-logo-img">
+                </div>
+              </div>
+              <div class="partner-cell group">
+                <div class="partner-navy-container">
+                  <img loading="lazy" src="New%20folder%20(3)/4.png" alt="Partner Brand Logo" class="partner-logo-img">
+                </div>
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/5.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/6.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/1.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/2.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <div class="partner-navy-container">
+                  <img loading="lazy" src="New%20folder%20(3)/3.png" alt="Partner Brand Logo" class="partner-logo-img">
+                </div>
+              </div>
+              <div class="partner-cell group">
+                <div class="partner-navy-container">
+                  <img loading="lazy" src="New%20folder%20(3)/4.png" alt="Partner Brand Logo" class="partner-logo-img">
+                </div>
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/5.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/6.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
             </div>
-            <!-- Group B (Duplicate for continuous loop) -->
-            <div class="marquee-group" aria-hidden="true">
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/1.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/2.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/3.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/4.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/5.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/6.png" alt="Client Logo" class="logo-svg"></div>
+            <!-- Group 2 (Duplicate for Seamless Infinite Loop) -->
+            <div class="partner-carousel-group" aria-hidden="true">
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/1.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/2.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <div class="partner-navy-container">
+                  <img loading="lazy" src="New%20folder%20(3)/3.png" alt="Partner Brand Logo" class="partner-logo-img">
+                </div>
+              </div>
+              <div class="partner-cell group">
+                <div class="partner-navy-container">
+                  <img loading="lazy" src="New%20folder%20(3)/4.png" alt="Partner Brand Logo" class="partner-logo-img">
+                </div>
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/5.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/6.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/1.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/2.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <div class="partner-navy-container">
+                  <img loading="lazy" src="New%20folder%20(3)/3.png" alt="Partner Brand Logo" class="partner-logo-img">
+                </div>
+              </div>
+              <div class="partner-cell group">
+                <div class="partner-navy-container">
+                  <img loading="lazy" src="New%20folder%20(3)/4.png" alt="Partner Brand Logo" class="partner-logo-img">
+                </div>
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/5.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/6.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Row 2: Right -> Left -->
-        <div class="marquee-row marquee-row-container opacity-0 translate-y-6">
-          <div class="marquee-track animate-marquee-rtl">
-            <!-- Group A -->
-            <div class="marquee-group">
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/7.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/8.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/9.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/10.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/11.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/R2S_LOGO.png" alt="Client Logo" class="logo-svg"></div>
+        <!-- Row 2: Smooth Continuous Carousel (Right -> Left) -->
+        <div class="partner-carousel-row">
+          <div class="partner-carousel-track">
+            <!-- Group 1 -->
+            <div class="partner-carousel-group">
+              <div class="partner-cell group">
+                <div class="partner-navy-container">
+                  <img loading="lazy" src="New%20folder%20(3)/7.png" alt="Partner Brand Logo" class="partner-logo-img">
+                </div>
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/8.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/9.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/10.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/11.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/R2S_LOGO.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <div class="partner-navy-container">
+                  <img loading="lazy" src="New%20folder%20(3)/7.png" alt="Partner Brand Logo" class="partner-logo-img">
+                </div>
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/8.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/9.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/10.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/11.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/R2S_LOGO.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
             </div>
-            <!-- Group B (Duplicate for continuous loop) -->
-            <div class="marquee-group" aria-hidden="true">
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/7.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/8.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/9.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/10.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/11.png" alt="Client Logo" class="logo-svg"></div>
-              <div class="logo-card"><img loading="lazy" src="New%20folder%20(3)/R2S_LOGO.png" alt="Client Logo" class="logo-svg"></div>
+            <!-- Group 2 (Duplicate for Seamless Infinite Loop) -->
+            <div class="partner-carousel-group" aria-hidden="true">
+              <div class="partner-cell group">
+                <div class="partner-navy-container">
+                  <img loading="lazy" src="New%20folder%20(3)/7.png" alt="Partner Brand Logo" class="partner-logo-img">
+                </div>
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/8.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/9.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/10.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/11.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/R2S_LOGO.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <div class="partner-navy-container">
+                  <img loading="lazy" src="New%20folder%20(3)/7.png" alt="Partner Brand Logo" class="partner-logo-img">
+                </div>
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/8.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/9.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/10.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/11.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
+              <div class="partner-cell group">
+                <img loading="lazy" src="New%20folder%20(3)/R2S_LOGO.png" alt="Partner Brand Logo" class="partner-logo-img">
+              </div>
             </div>
           </div>
         </div>
 
       </div>
+
     </div>
-</section>
+  </section>
 
     <!-- INDUSTRY LEADERS SECTION -->
 <section id="industries" class="w-full bg-white dark:bg-white pt-16 md:pt-20 pb-12 md:pb-20 reveal" style="background-color: #ffffff !important; overflow: hidden; height: auto !important;">
